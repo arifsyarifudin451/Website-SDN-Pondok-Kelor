@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SD Negeri Pondok Kelor</title>
+  <meta name="description" content="Website resmi SD Negeri Pondok Kelor, Kec. Sepatan Timur: berita, pengumuman, guru, galeri, dan PPDB online.">
+  <meta name="theme-color" content="#5B0617">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SDN Pondok Kelor">
+  <link rel="preload" href="./css/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./css/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/style.css?v=2.0.0">
+  <script>
+    // Tema diterapkan sebelum halaman tergambar (tanpa kedip).
+    try { if (localStorage.getItem('pk_tema') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+  <script src="./js/config.js?v=2.0.0" defer></script>
+  <script src="./js/ikon.js?v=2.0.0" defer></script>
+  <script src="./js/inti.js?v=2.0.0" defer></script>
+  <script src="./js/grafik.js?v=2.0.0" defer></script>
+  <script src="./js/publik.js?v=2.0.0" defer></script>
+  <script src="./js/admin.js?v=2.0.0" defer></script>
+  <script src="./js/ekspor.js?v=2.0.0" defer></script>
+</head>
+<body>
+  <a href="#utama" class="lewati" data-aksi="lewati">Lewati ke konten</a>
+  <div class="muat-bilah" id="muatBilah" aria-hidden="true"></div>
+
+  <!-- ================= SITUS PUBLIK ================= -->
+  <div id="situs">
+    <div class="topbar"><div class="wadah topbar-isi" id="topbar"></div></div>
+    <header class="navatas">
+      <div class="wadah flex tengah-v gap-2">
+        <a href="#/" class="merek">
+          <span class="logo" data-logo></span>
+          <span><b data-cfg="nama_sekolah">SD Negeri Pondok Kelor</b><small data-cfg="tagline"></small></span>
+        </a>
+        <nav class="menu tampil-xl" aria-label="Menu utama" id="menuDesktop"></nav>
+        <div class="flex tengah-v gap-1 ml-auto">
+          <button class="ikonbtn d-none" data-aksi="pasang" title="Pasang aplikasi" aria-label="Pasang aplikasi di perangkat"></button>
+          <button class="ikonbtn" data-aksi="tema" aria-label="Ganti mode terang atau gelap"></button>
+          <a class="btn btn-marun tampil-sm" href="#/ppdb">Daftar PPDB</a>
+          <a class="ikonbtn tampil-xl" href="#/masuk" aria-label="Portal admin" data-ik="person"></a>
+          <button class="ikonbtn sembunyi-xl" data-aksi="menu-hp" aria-label="Buka menu" data-ik="list"></button>
+        </div>
+      </div>
+    </header>
+    <main id="utama" tabindex="-1"><div id="isi" class="isi-wadah"></div></main>
+    <footer class="kaki">
+      <div class="wadah grid g-4">
+        <div><h2>Tautan Cepat</h2><a href="#/">Beranda</a><a href="#/guru">Guru &amp; Staf</a><a href="#/masuk">Portal Admin</a></div>
+        <div><h2>Akademik</h2><a href="#/berita">Berita &amp; Pengumuman</a><a href="#/galeri">Galeri &amp; Prestasi</a></div>
+        <div><h2>PPDB</h2><a href="#/ppdb">Formulir Pendaftaran</a><a href="#/cek">Cek Status</a><span data-wa-panitia></span></div>
+        <div><h2>Kontak</h2><address id="kontak"></address></div>
+      </div>
+      <div class="hakcipta">Copyright SD Negeri Pondok Kelor 2026</div>
+    </footer>
+  </div>
+
+  <!-- ================= PANEL ADMIN ================= -->
+  <div id="panel" class="d-none">
+    <aside class="sisi" aria-label="Menu admin">
+      <div class="sisi-merek"><span class="logo" data-logo></span><span><b>SIM PONDOK KELOR</b><small data-cfg="nama_sekolah"></small></span></div>
+      <nav id="menuAdmin"></nav>
+      <div class="sisi-user">
+        <div id="infoUser"></div>
+        <button class="btn btn-keluar w-100" data-aksi="keluar" data-ik="box-arrow-right">Keluar</button>
+        <a class="btn btn-sisi w-100" href="#/" data-ik="globe">Lihat website</a>
+      </div>
+    </aside>
+    <div class="tirai" data-aksi="tutup-sisi"></div>
+    <div class="isi-admin">
+      <header class="atas-admin">
+        <button class="ikonbtn sembunyi-lg" data-aksi="buka-sisi" aria-label="Buka menu" data-ik="list"></button>
+        <div class="flex-1 potong"><b id="judulAdmin">Dashboard</b><small class="redup blok" id="statusAdmin"></small></div>
+        <button class="ikonbtn d-none" data-aksi="pasang" title="Pasang aplikasi" aria-label="Pasang aplikasi di perangkat"></button>
+        <button class="ikonbtn" data-aksi="segarkan" aria-label="Muat ulang data" data-ik="arrow-clockwise"></button>
+        <button class="ikonbtn" data-aksi="tema" aria-label="Ganti mode terang atau gelap"></button>
+      </header>
+      <div class="konten-admin" id="isiAdmin"></div>
+    </div>
+    <nav class="bawah" id="menuBawah" aria-label="Menu cepat admin"></nav>
+  </div>
+
+  <!-- Menu ponsel (publik) -->
+  <dialog class="laci" id="laci" aria-label="Menu">
+    <div class="flex antara tengah-v mb-2"><b class="serif">Menu</b><button class="ikonbtn" data-aksi="tutup-laci" aria-label="Tutup menu" data-ik="x-lg"></button></div>
+    <nav id="menuMobile" class="flex kolom gap-1"></nav>
+  </dialog>
+
+  <!-- Modal serbaguna -->
+  <dialog class="modal" id="modal" aria-labelledby="modalJudul">
+    <div class="modal-kepala"><h2 id="modalJudul" class="h5"></h2><button class="ikonbtn" data-aksi="tutup-modal" aria-label="Tutup" data-ik="x-lg"></button></div>
+    <div class="modal-isi" id="modalIsi"></div>
+    <div class="modal-kaki" id="modalKaki"></div>
+  </dialog>
+
+  <div class="toast-wadah" id="toastArea" aria-live="polite"></div>
+  <noscript><p class="wadah">Aktifkan JavaScript untuk membuka website ini.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "SD Negeri Pondok Kelor",
+  "short_name": "SDN Pondok Kelor",
+  "description": "Website resmi, PPDB online, dan panel admin SD Negeri Pondok Kelor, Sepatan Timur.",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F5",
+  "theme_color": "#5B0617",
+  "lang": "id",
+  "categories": ["education"],
+  "icons": [
+    { "src": "./img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./img/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Daftar PPDB", "url": "./#/ppdb", "icons": [{ "src": "./img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Cek Status PPDB", "url": "./#/cek", "icons": [{ "src": "./img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Portal Admin", "url": "./#/admin/dashboard", "icons": [{ "src": "./img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
